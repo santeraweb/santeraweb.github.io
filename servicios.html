@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios y Precios - Santera y Clarividente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <meta name="description" content="Descubre los precios y servicios de lectura de cartas con Ruby. Consulta corta, 10 preguntas o consulta larga.">
+    <meta name="keywords" content="precios, servicios, consulta, tarot, adivinación, WhatsApp, guía espiritual, lectura de cartas">
+    <meta name="author" content="Ruby - CARTA WEB">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #8A2BE2; /* Un tono de púrpura más suave */
+            background: linear-gradient(135deg, #8A2BE2, #9370DB, #BA55D3); /* Fondo degradado suave */
+            color: #fff; /* Color de texto predeterminado blanco */
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .neon-pink-text {
+            color: #FF69B4; /* Rosa Neón más suave */
+            text-shadow: 0 0 1px #FF69B4, 0 0 2px #FF69B4, 0 0 4px #FF69B4;
+        }
+
+        .neon-purple-text {
+            color: #E0B0FF; /* Morado Neón más claro */
+            text-shadow: 0 0 1px #E0B0FF, 0 0 2px #E0B0FF, 0 0 4px #E0B0FF;
+        }
+
+        .normal-text {
+            color: #fff; /* Texto blanco normal */
+            text-shadow: none;
+            -webkit-text-stroke: none;
+        }
+
+        .emoji-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: float linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); opacity: 0.7; }
+            25% { transform: translate(calc(var(--x-dir) * 10vw), calc(var(--y-dir) * 10vh)); opacity: 0.8; }
+            50% { transform: translate(calc(var(--x-dir) * 20vw), calc(var(--y-dir) * 20vh)); opacity: 0.7; }
+            75% { transform: translate(calc(var(--x-dir) * 10vw), calc(var(--y-dir) * 10vh)); opacity: 0.8; }
+            100% { transform: translate(0, 0); opacity: 0.7; }
+        }
+
+        .whatsapp-button {
+            background-color: #25D366;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 0 10px rgba(37, 211, 102, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 1);
+        }
+
+        .whatsapp-icon {
+            margin-right: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            width: 100%;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            box-sizing: border-box;
+        }
+        
+        @media (min-width: 768px) {
+            .main-content {
+                max-width: 700px;
+            }
+            .emoji {
+                font-size: 3rem;
+            }
+            .services-grid {
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emoji-container" id="emoji-container"></div>
+
+    <div class="main-content text-center">
+        <h1 class="text-5xl md:text-7xl font-bold mb-8 neon-pink-text">PRECIOS Y SERVICIOS</h1>
+
+        <div class="mb-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 neon-purple-text">Elige tu consulta</h2>
+            <p class="text-lg md:text-xl mb-4 normal-text">
+                Para cualquier consulta, haz clic en el botón de WhatsApp correspondiente.
+            </p>
+        </div>
+
+        <div class="mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 services-grid">
+                <div class="bg-gray-100 bg-opacity-30 p-6 rounded-lg shadow-lg border border-pink-500">
+                    <h3 class="text-2xl font-bold mb-2 normal-text">Consulta corta</h3>
+                    <p class="text-xl mb-4 normal-text">5$</p>
+                    <a href="https://wa.me/593960805687?text=Hola,%20quisiera%20una%20Consulta%20corta%20de%205$" target="_blank" class="whatsapp-button">
+                        <span class="whatsapp-icon">&#x2709;&#xFE0F;</span> WhatsApp
+                    </a>
+                </div>
+                <div class="bg-gray-100 bg-opacity-30 p-6 rounded-lg shadow-lg border border-pink-500">
+                    <h3 class="text-2xl font-bold mb-2 normal-text">Consulta 10 preguntas</h3>
+                    <p class="text-xl mb-4 normal-text">7$</p>
+                    <a href="https://wa.me/593960805687?text=Hola,%20quisiera%20una%20Consulta%20de%2010%20preguntas%20de%207$" target="_blank" class="whatsapp-button">
+                        <span class="whatsapp-icon">&#x2709;&#xFE0F;</span> WhatsApp
+                    </a>
+                </div>
+                <div class="bg-gray-100 bg-opacity-30 p-6 rounded-lg shadow-lg border border-pink-500">
+                    <h3 class="text-2xl font-bold mb-2 normal-text">Consulta larga</h3>
+                    <p class="text-xl mb-4 normal-text">10$</p>
+                    <a href="https://wa.me/593960805687?text=Hola,%20quisiera%20una%20Consulta%20larga%20de%2010$" target="_blank" class="whatsapp-button">
+                        <span class="whatsapp-icon">&#x2709;&#xFE0F;</span> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <p class="text-lg md:text-xl mb-4 normal-text">
+                Elige tu lectura y reserva cita virtual.
+            </p>
+            <p class="text-lg md:text-xl mb-4 normal-text">
+                Pago con transferencia. 
+            </p>
+            <p class="text-lg md:text-xl normal-text">
+                Relájate y déjate guiar por el mensaje de las cartas.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const emojis = ['💰', '🍀', '🪐', '🃏', '💫', '⭐', '🃏'];
+        const emojiContainer = document.getElementById('emoji-container');
+
+        function createEmoji() {
+            const emoji = document.createElement('span');
+            emoji.classList.add('emoji');
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * window.innerHeight;
+
+            emoji.style.left = `${startX}px`;
+            emoji.style.top = `${startY}px`;
+
+            emoji.style.setProperty('--x-dir', (Math.random() - 0.5) * 2);
+            emoji.style.setProperty('--y-dir', (Math.random() - 0.5) * 2);
+
+            const duration = Math.random() * 10 + 5;
+            emoji.style.animationDuration = `${duration}s`;
+            emoji.style.animationDelay = `-${Math.random() * duration}s`;
+
+            emojiContainer.appendChild(emoji);
+
+            emoji.addEventListener('animationiteration', () => {
+                emoji.remove();
+                createEmoji();
+            });
+        }
+
+        for (let i = 0; i < 30; i++) {
+            createEmoji();
+        }
+    </script>
+</body>
+</html>
